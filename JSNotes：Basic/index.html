@@ -1,0 +1,134 @@
+/* ============================
+ 📘 JavaScript Basics — Annotated Notes
+ ============================ */
+
+/* ---------- 1. Variables ---------- */
+
+// Declaring variables
+let a = 10;        // 'let' allows reassignment, block-scoped
+const PI = 3.14;   // 'const' cannot be reassigned, block-scoped
+var x = 5;         // 'var' is function-scoped (not recommended in modern JS)
+
+/* ---------- 2. Data Types ---------- */
+
+// Number
+let num = 42;       // integer or float
+// String
+let str = "Hello";  // text enclosed in quotes
+// Boolean
+let flag = true;    // true / false
+// Null
+let empty = null;   // intentional empty value
+// Undefined
+let notSet;         // variable declared but not assigned → undefined
+// Object
+let obj = { name: "Alice", age: 20 };
+// Array
+let arr = [1, 2, 3];
+// Function
+function greet() { console.log("Hi"); }
+
+/* ---------- 3. Operators ---------- */
+let sum = 5 + 3;      // arithmetic → 8
+let diff = 10 - 4;    // subtraction → 6
+let product = 2 * 3;  // multiplication → 6
+let quotient = 9 / 2; // division → 4.5
+let remainder = 10 % 3; // modulus → 1
+
+let equals = (5 === "5"); // strict equality → false (type matters)
+let loose = (5 == "5");   // loose equality → true (converts type)
+
+/* ---------- 4. Conditionals ---------- */
+let age = 18;
+if (age >= 18) {
+  console.log("Adult");
+} else if (age > 12) {
+  console.log("Teenager");
+} else {
+  console.log("Child");
+}
+
+/* ---------- 5. Loops ---------- */
+// For loop
+for (let i = 0; i < 5; i++) {
+  console.log(i); // 0,1,2,3,4
+}
+
+// While loop
+let count = 0;
+while (count < 3) {
+  console.log("Count is " + count);
+  count++;
+}
+
+// For...of (arrays)
+for (let val of [10, 20, 30]) {
+  console.log(val);
+}
+
+// For...in (objects)
+let person = { name: "Bob", age: 22 };
+for (let key in person) {
+  console.log(key, person[key]);
+}
+
+/* ---------- 6. Functions ---------- */
+// Function declaration
+function add(a, b) {
+  return a + b;
+}
+console.log(add(2, 3)); // 5
+
+// Function expression
+const multiply = function(x, y) {
+  return x * y;
+};
+
+// Arrow function
+const square = n => n * n;
+
+/* ---------- 7. Objects ---------- */
+let car = {
+  brand: "Tesla",
+  model: "Model 3",
+  year: 2024,
+  start: function() {
+    console.log("Engine started!");
+  }
+};
+console.log(car.brand);  // dot notation
+console.log(car["year"]); // bracket notation
+car.start(); // call method
+
+/* ---------- 8. Arrays ---------- */
+let colors = ["red", "green", "blue"];
+colors.push("yellow"); // add at end
+colors.pop();          // remove last
+console.log(colors.length); // array size
+colors.forEach(c => console.log(c)); // iterate
+
+/* ---------- 9. Scope ---------- */
+function testScope() {
+  let localVar = "inside function";
+  console.log(localVar);
+}
+// console.log(localVar); // ❌ Error: not defined
+
+/* ---------- 10. ES6+ Features ---------- */
+// Template literals
+let name = "Alice";
+console.log(`Hello, ${name}!`);
+
+// Destructuring
+let [first, second] = [10, 20];
+let { brand, year } = car;
+
+// Spread operator
+let nums = [1, 2, 3];
+let extended = [...nums, 4, 5];
+
+// Default parameters
+function greetUser(user="Guest") {
+  console.log("Hello " + user);
+}
+

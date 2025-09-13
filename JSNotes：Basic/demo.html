@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JavaScript Basics — Interactive Demo (All-in-One HTML)</title>
+  <style>
+    :root { --bg:#0b1220; --panel:#111a2b; --ink:#cfe7ff; --muted:#8aa6c3; --accent:#7ee787; --warn:#ffd166; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:var(--bg);color:var(--ink)}
+    header{padding:24px;border-bottom:1px solid #1e2a40}
+    h1{margin:0 0 6px;font-size:22px}
+    header p{margin:0;color:var(--muted)}
+    main{padding:20px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+    section{background:var(--panel);border:1px solid #1e2a40;border-radius:12px;padding:14px}
+    h2{margin:0 0 8px;font-size:16px;color:var(--accent)}
+    p.desc{margin:0 0 10px;color:var(--muted);font-size:12px;line-height:1.4}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+    button{background:#1a2740;color:#d6eaff;border:1px solid #2a3a57;border-radius:8px;padding:8px 10px;cursor:pointer}
+    button:hover{border-color:#3d5a8a}
+    pre{background:#0e1728;border:1px solid #1e2a40;border-radius:8px;padding:10px;margin:0;white-space:pre-wrap;word-break:break-word;min-height:80px}
+    code{color:#a2d2ff}
+    footer{padding:14px 20px;color:var(--muted);border-top:1px solid #1e2a40;text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>JavaScript Basics — Interactive Demo</h1>
+    <p>Click "Run demo" in each panel to execute annotated examples. Output appears below the button. All explanations are embedded as comments in the source.</p>
+    <div class="controls">
+      <button id="resetAll">Reset all outputs</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1) Variables -->
+    <section>
+      <h2>1) Variables</h2>
+      <p class="desc">Differences between <code>let</code>, <code>const</code>, and <code>var</code> (scope & reassignment).</p>
+      <div class="controls"><button data-run="runVariables">Run demo</button></div>
+      <pre id="out-variables"></pre>
+    </section>
+
+    <!-- 2) Data Types -->
+    <section>
+      <h2>2) Data Types</h2>
+      <p class="desc">Number, String, Boolean, Null, Undefined, Object, Array, Function; check with <code>typeof</code>.</p>
+      <div class="controls"><button data-run="runTypes">Run demo</button></div>
+      <pre id="out-types"></pre>
+    </section>
+
+    <!-- 3) Operators -->
+    <section>
+      <h2>3) Operators</h2>
+      <p class="desc">Arithmetic, strict vs. loose equality (<code>===</code> vs <code>==</code>), and concatenation.</p>
+      <div class="controls"><button data-run="runOperators">Run demo</button></div>
+      <pre id="out-operators"></pre>
+    </section>
+
+    <!-- 4) Conditionals -->
+    <section>
+      <h2>4) Conditionals</h2>
+      <p class="desc"><code>if / else if / else</code> and the ternary operator.</p>
+      <div class="controls"><button data-run="runConditionals">Run demo</button></div>
+      <pre id="out-conditionals"></pre>
+    </section>
+
+    <!-- 5) Loops -->
+    <section>
+      <h2>5) Loops</h2>
+      <p class="desc"><code>for</code>, <code>while</code>, <code>for...of</code> (arrays) and <code>for...in</code> (objects).</p>
+      <div class="controls"><button data-run="runLoops">Run demo</button></div>
+      <pre id="out-loops"></pre>
+    </section>
+
+    <!-- 6) Functions -->
+    <section>
+      <h2>6) Functions</h2>
+      <p class="desc">Function declaration, function expression, and arrow function.</p>
+      <div class="controls"><button data-run="runFunctions">Run demo</button></div>
+      <pre id="out-functions"></pre>
+    </section>
+
+    <!-- 7) Objects -->
+    <section>
+      <h2>7) Objects</h2>
+      <p class="desc">Properties, methods, dot vs bracket access, and <code>this</code> basics.</p>
+      <div class="controls"><button data-run="runObjects">Run demo</button></div>
+      <pre id="out-objects"></pre>
+    </section>
+
+    <!-- 8) Arrays -->
+    <section>
+      <h2>8) Arrays</h2>
+      <p class="desc">Common methods: <code>push</code>, <code>pop</code>, <code>map</code>, <code>filter</code>, <code>forEach</code>, and <code>length</code>.</p>
+      <div class="controls"><button data-run="runArrays">Run demo</button></div>
+      <pre id="out-arrays"></pre>
+    </section>
+
+    <!-- 9) Scope -->
+    <section>
+      <h2>9) Scope</h2>
+      <p class="desc">Block vs function scope; how <code>let/const</code> differ from <code>var</code>.</p>
+      <div class="controls"><button data-run="runScope">Run demo</button></div>
+      <pre id="out-scope"></pre>
+    </section>
+
+    <!-- 10) ES6+ Features -->
+    <section>
+      <h2>10) ES6+ Features</h2>
+      <p class="desc">Template literals, destructuring, spread, default parameters.</p>
+      <div class="controls"><button data-run="runES6">Run demo</button></div>
+      <pre id="out-es6"></pre>
+    </section>
+  </main>
+
+  <footer>
+    Built for learning — view source to read the inline annotations. ✨
+  </footer>
+
+  <script>
+    // Small helper: write lines to a specific <pre> by panel id
+    function writer(id){
+      const el = document.getElementById(id);
+      el.textContent = '';
+      return function line(msg){ el.textContent += String(msg) + "\n"; };
+    }
+
+    // Attach click handlers for all [data-run] buttons
+    document.addEventListener('click', (e)=>{
+      if(e.target.matches('[data-run]')){
+        const fn = window[e.target.dataset.run];
+        if(typeof fn === 'function') fn();
+      }
+    });
+
+    // Reset all outputs
+    document.getElementById('resetAll').addEventListener('click', ()=>{
+      document.querySelectorAll('pre').forEach(p=> p.textContent='');
+    });
+
+    /* ==============================
+       1) Variables — let / const / var
+       ============================== */
+    function runVariables(){
+      const log = writer('out-variables');
+      // let: block-scoped, can be reassigned
+      let a = 10; a = 15; log(`let a → ${a}`); // 15
+      // const: block-scoped, cannot be reassigned (but object contents can change)
+      const obj = { x: 1 }; obj.x = 2; log(`const obj.x (mutated) → ${obj.x}`); // 2
+      // var: function-scoped (avoid in modern code)
+      if(true){ var v = 'visible outside block'; let b = 'block only'; }
+      log(`var v → ${v}`); // works
+      try{ log(b); } catch{ log('let b → ReferenceError (block-scoped)'); }
+    }
+
+    /* ==============================
+       2) Data Types — typeof & examples
+       ============================== */
+    function runTypes(){
+      const log = writer('out-types');
+      const samples = [42, 3.14, 'Hello', true, null, undefined, {a:1}, [1,2,3], function(){}];
+      samples.forEach(s=> log(`${String(s)} → typeof: ${typeof s}`));
+      // Special case: typeof null === 'object' (historic quirk)
+      log(`Note: typeof null === 'object' (legacy quirk)`);
+      // Check arrays: Array.isArray
+      log(`Array.isArray([1,2,3]) → ${Array.isArray([1,2,3])}`);
+    }
+
+    /* ==============================
+       3) Operators — arithmetic & equality
+       ============================== */
+    function runOperators(){
+      const log = writer('out-operators');
+      const sum = 5 + 3, diff = 10 - 4, prod = 2 * 3, quot = 9 / 2, mod = 10 % 3;
+      log(`5+3=${sum}, 10-4=${diff}, 2*3=${prod}, 9/2=${quot}, 10%3=${mod}`);
+      // Strict vs loose equality
+      log(`5 === '5' → ${5 === '5'} (false, type differs)`);
+      log(`5 == '5' → ${5 == '5'} (true, coerces string to number)`);
+      // String concatenation vs numeric addition
+      log(`'4' + 2 → ${'4' + 2} (string concat)`);
+      log(`+'4' + 2 → ${+'4' + 2} (unary + converts to number)`);
+    }
+
+    /* ==============================
+       4) Conditionals — if / else & ternary
+       ============================== */
+    function runConditionals(){
+      const log = writer('out-conditionals');
+      const age = 16;
+      if(age >= 18){ log('Adult'); }
+      else if(age > 12){ log('Teenager'); }
+      else { log('Child'); }
+      // Ternary operator (cond ? a : b)
+      const canDrive = (age >= 18) ? 'yes' : 'no';
+      log(`Can drive? ${canDrive}`);
+    }
+
+    /* ==============================
+       5) Loops — for / while / for...of / for...in
+       ============================== */
+    function runLoops(){
+      const log = writer('out-loops');
+      // for loop
+      for(let i=0;i<5;i++){ log(`for i=${i}`); }
+      // while loop
+      let c=0; while(c<3){ log(`while c=${c}`); c++; }
+      // for...of (arrays)
+      for(const val of ['a','b','c']){ log(`for...of val=${val}`); }
+      // for...in (objects)
+      const person = { name:'Lex', age:20 };
+      for(const key in person){ log(`for...in ${key}=${person[key]}`); }
+    }
+
+    /* ==============================
+       6) Functions — declaration / expression / arrow
+       ============================== */
+    function runFunctions(){
+      const log = writer('out-functions');
+      // Declaration
+      function add(a,b){ return a+b; }
+      log(`add(2,3) → ${add(2,3)}`);
+      // Expression
+      const multiply = function(x,y){ return x*y; };
+      log(`multiply(3,4) → ${multiply(3,4)}`);
+      // Arrow
+      const square = n => n*n;
+      log(`square(5) → ${square(5)}`);
+      // Default params
+      function greet(user='Guest'){ return `Hello, ${user}`; }
+      log(greet());
+    }
+
+    /* ==============================
+       7) Objects — properties, methods, this
+       ============================== */
+    function runObjects(){
+      const log = writer('out-objects');
+      const car = {
+        brand:'Tesla', year:2024,
+        start(){ return `Engine started (${this.brand})`; } // method with 'this'
+      };
+      log(`car.brand → ${car.brand}`);
+      log(`car['year'] → ${car['year']}`);
+      log(car.start());
+      // Object destructuring
+      const { brand, year } = car; log(`destructured: brand=${brand}, year=${year}`);
+    }
+
+    /* ==============================
+       8) Arrays — push/pop/map/filter/forEach
+       ============================== */
+    function runArrays(){
+      const log = writer('out-arrays');
+      const colors = ['red','green','blue'];
+      colors.push('yellow'); log(`after push → ${colors.join(',')}`);
+      const last = colors.pop(); log(`pop → ${last}; now → ${colors.join(',')}`);
+      const upper = colors.map(c=>c.toUpperCase()); log(`map upper → ${upper.join(',')}`);
+      const long = colors.filter(c=>c.length>3); log(`filter length>3 → ${long.join(',')}`);
+      log('forEach:'); colors.forEach((c,i)=> log(`  [${i}] ${c}`));
+    }
+
+    /* ==============================
+       9) Scope — block vs function
+       ============================== */
+    function runScope(){
+      const log = writer('out-scope');
+      (function demo(){
+        if(true){ var vf = 'function-scoped'; let lb='block-scoped'; const cb='block-const'; }
+        log(vf); // ok
+        try{ log(lb); } catch{ log('lb not defined outside block'); }
+        try{ log(cb); } catch{ log('cb not defined outside block'); }
+      })();
+    }
+
+    /* ==============================
+       10) ES6+ — template, destructuring, spread, defaults
+       ============================== */
+    function runES6(){
+      const log = writer('out-es6');
+      const user = 'Lexi'; log(`Template literal → Hello, ${user}!`);
+      const arr = [10,20]; const [first, second] = arr; log(`Destructured → first=${first}, second=${second}`);
+      const base=[1,2,3]; const extended=[...base,4,5]; log(`Spread → ${extended.join(',')}`);
+      function hello(name='Guest'){ return `Hi, ${name}`; }
+      log(hello());
+    }
+  </script>
+</body>
+</html>
